@@ -12,14 +12,14 @@ class Main extends React.Component {
   };
 
   componentDidMount() {
-    fetch("http://www.omdbapi.com/?apikey=7f8521b5&s=matrix")
+    fetch("https://www.omdbapi.com/?apikey=7f8521b5&s=matrix")
       .then((response) => response.json())
       .then((data) => this.setState({ movies: data.Search, loading: false, count: data.totalResults}));
   }
   searchMovie = (str, type = "all", page) => {
     this.setState({ loading: true });
     fetch(
-      `http://www.omdbapi.com/?apikey=7f8521b5&s=${str}${
+      `https://www.omdbapi.com/?apikey=7f8521b5&s=${str}${
         type !== "all" ? `&type=${type}` : ""
       }${`&page=${page}`}`
     )
